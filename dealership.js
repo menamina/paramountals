@@ -2,10 +2,12 @@ import { chromium } from "playwright";
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
+console.log("Loading..");
+
 const vehicleStartsEndsWith = /vehicles/i;
 
 const gridHoldingModels =
-  '[class*="vehicle-card" i], [class*="vehicle card" i], [class*="card vehicle" i], [class*="card-vehicle" i], ';
+  '[class*="vehicle-card" i], [class*="vehicle card" i], [class*="card vehicle" i], [class*="card-vehicle" i]';
 
 const openCarPageAttributes = /explore|view details|shop/i;
 
@@ -228,26 +230,31 @@ async function thankYouSubmission(page) {
 }
 
 function sanitizeURL(inputURL) {
-  const trimmed = inputURL.trim();
-  return trimmed.startsWith("https://") || trimmed.startsWith("http://");
+  return inputURL.startsWith("https://") || inputURL.startsWith("http://");
 }
 
 async function main() {
   const browser = await chromium.launch({ headless: false });
+  const page = await browser.newPage();
 
   const rl = readline.createInterface({ input, output });
   console.log("Ready");
   const inputURL = await rl.question("Enter a dealership's URL: ");
   rl.close();
 
-  if (!sanitizeURL(inputURL)) {
+  let trimmedURL = inputURL.trim();
+
+  if (!sanitizeURL(trimmedURL)) {
     console.log("Invalid URL");
     await browser.close();
     return;
   }
 
   try {
-    await page.goto(inputURL.trim());
+    await page.goto(trimmedURL, {
+      waitUntil: "domcontentloaded",
+      timeout: 15000,
+    });
 
     if (!(await findVehicleAttributes(page))) {
       console.log("Link to vehicles not found");
@@ -269,7 +276,7 @@ async function main() {
 
     fillForm(page);
     clickSubmit(page);
-    thankYouSubmission();
+    thankYouSubmission(page);
   } catch (err) {
     console.log("Error!", err.message);
   }
