@@ -9,7 +9,7 @@ const vehicleStartsEndsWith = /vehicles/i;
 const gridHoldingModels =
   '[class*="vehicle-card" i], [class*="vehicle card" i], [class*="card vehicle" i], [class*="card-vehicle" i]';
 
-const openCarPageAttributes = /explore|view details|shop/i;
+const openCarPageAttributes = /explore|view details|shop|build/i;
 
 function possibleVehicleLocators(page) {
   return [
@@ -20,16 +20,25 @@ function possibleVehicleLocators(page) {
 }
 
 async function findVehicleAttributes(page) {
-  await page.locator("nav, header").first().waitFor();
+  console.log("Looking for the word Vehicle in nav");
+  await page.locator("nav, header").locator("visible=true").first();
+  console.log("Await for nav/header done");
+
+  let count = 0;
 
   for (const loc of possibleVehicleLocators(page)) {
-    const el = loc.locator("visible=true").first();
-    if (el) {
-      await el.click();
+    if (loc.locator("visible=true").first()) {
+      await loc.first().click();
       console.log("Found link titled Vehicles and clicked");
+      count++;
       return true;
     }
+  }
+
+  if (count === 0) {
     return false;
+  } else {
+    return true;
   }
 }
 
@@ -229,6 +238,12 @@ async function thankYouSubmission(page) {
   console.log("Form successfully submitted!");
 }
 
+function rndmZipCookieLocationReq() {
+  const textLabels = /accept all/i;
+  const cookies =
+    '[aria-label*="cookies" i], [aria-label*="onetrust" i], [aria-label*="one-trust" i], [aria-label*="policy" i], [class*="card vehicle" i]';
+}
+
 function sanitizeURL(inputURL) {
   return inputURL.startsWith("https://") || inputURL.startsWith("http://");
 }
@@ -237,21 +252,21 @@ async function main() {
   const browser = await chromium.launch({ headless: false });
   const page = await browser.newPage();
 
-  const rl = readline.createInterface({ input, output });
-  console.log("Ready");
-  const inputURL = await rl.question("Enter a dealership's URL: ");
-  rl.close();
+  // const rl = readline.createInterface({ input, output });
+  // console.log("Ready");
+  // const inputURL = await rl.question("Enter a dealership's URL: ");
+  // rl.close();
 
-  let trimmedURL = inputURL.trim();
+  // let trimmedURL = inputURL.trim();
 
-  if (!sanitizeURL(trimmedURL)) {
-    console.log("Invalid URL");
-    await browser.close();
-    return;
-  }
+  // if (!sanitizeURL(trimmedURL)) {
+  //   console.log("Invalid URL");
+  //   await browser.close();
+  //   return;
+  // }
 
   try {
-    await page.goto(trimmedURL, {
+    await page.goto("https://www.subaru.com/index.html", {
       waitUntil: "domcontentloaded",
       timeout: 15000,
     });
