@@ -23,21 +23,21 @@ CTRL+C to terminate; Must rerun program on each site.
 
 ## Sites I tested
 
-# https://www.vwoaklawn.com/
+https://www.vwoaklawn.com/
 
-# https://www.mcgrathcitymazda.com/
+https://www.mcgrathcitymazda.com/
 
-# https://www.hondacitychicago.com/
+https://www.hondacitychicago.com/
 
-# https://www.nissanchicago.com/
+https://www.nissanchicago.com/
 
-# https://www.toyotaoflincolnpark.com/
+https://www.toyotaoflincolnpark.com/
 
-# https://www.castlevwdownersgrove.com/
+https://www.castlevwdownersgrove.com/
 
-# https://www.ahford.com/
+https://www.ahford.com/
 
-# https://www.castlesubarumchenry.com/
+https://www.castlesubarumchenry.com/
 
 ## What happened
 
